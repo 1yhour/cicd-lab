@@ -12,6 +12,12 @@ app.get('/', (_request, response) => {
   `);
 });
 
+app.get('/api/version', (_request, response) => {
+  response.json({
+    version: process.env.APP_VERSION ?? 'development',
+  });
+});
+
 app.get('/api/health', (_request, response) => {
   response.json({
     status: 'ok',
